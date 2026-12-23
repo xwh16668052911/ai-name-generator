@@ -1,0 +1,15 @@
+{
+  "name": "ai-name-generator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI 起名 · 输入姓氏与期望，生成朗朗上口、寓意美好的中文名字（本地灵感算法 + AI 大模型，可一键部署 Vercel）",
+  "keywords": ["起名", "取名", "AI", "中文起名", "vercel", "serverless"],
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
