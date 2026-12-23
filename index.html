@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI 起名：输入姓氏与期望寓意，一键生成朗朗上口、寓意美好的中文名字。支持本地灵感算法与 AI 大模型创作。">
+  <meta name="theme-color" content="#b23a2f">
+  <title>AI 起名 · 赐子千金，不如赐子好名</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b23a2f'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23fff8ee' font-family='serif'%3E名%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="hero">
+    <div class="seal" aria-hidden="true">名</div>
+    <h1>AI <span class="accent">起名</span></h1>
+    <p class="hero-sub">赐子千金，不如赐子好名</p>
+    <p class="hero-desc">输入姓氏与心中期许，为你挑一个朗朗上口、寓意绵长的好名字</p>
+  </header>
+
+  <main>
+    <section class="panel form-panel" aria-label="起名条件">
+      <form id="nameForm" novalidate>
+
+        <div class="field">
+          <label for="surname">姓氏</label>
+          <input id="surname" name="surname" type="text" maxlength="3" placeholder="如：李、王、欧阳" autocomplete="off" spellcheck="false" required>
+          <p class="hint" id="surnameHint">支持常见单姓与复姓（如欧阳、司马、上官）</p>
+        </div>
+
+        <div class="field-row">
+          <fieldset class="field">
+            <legend>性别倾向</legend>
+            <div class="segmented" id="genderGroup" role="radiogroup" aria-label="性别倾向">
+              <button type="button" class="seg active" role="radio" aria-checked="true" data-value="m">男孩</button>
+              <button type="button" class="seg" role="radio" aria-checked="false" data-value="f">女孩</button>
+              <button type="button" class="seg" role="radio" aria-checked="false" data-value="any">不限</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>名字字数</legend>
+            <div class="segmented" id="lengthGroup" role="radiogroup" aria-label="名字字数">
+              <button type="button" class="seg active" role="radio" aria-checked="true" data-value="2">双字名</button>
+              <button type="button" class="seg" role="radio" aria-checked="false" data-value="1">单字名</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset class="field">
+          <legend>风格偏好 <span class="legend-sub">可多选，不选则均衡搭配</span></legend>
+          <div class="chips" id="styleChips"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>期望寓意 <span class="legend-sub">可多选，不选则只求积极美好</span></legend>
+          <div class="chips" id="wishChips"></div>
+        </fieldset>
+
+        <div class="mode-row">
+          <label class="switch" for="aiToggle">
+            <input type="checkbox" id="aiToggle" disabled>
+            <span class="slider" aria-hidden="true"></span>
+            <span class="switch-label">AI 创作模式 <em id="aiStatus" class="ai-status">检测中…</em></span>
+          </label>
+        </div>
+
+        <button type="submit" class="primary-btn" id="submitBtn">开始起名</button>
+        <p class="form-msg" id="formMsg" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="results" id="resultsSection" aria-live="polite" hidden>
+      <div class="results-head">
+        <div>
+          <h2 id="resultsTitle">为你精选的名字</h2>
+          <p class="results-sub" id="resultsSub"></p>
+        </div>
+        <button type="button" class="ghost-btn" id="refreshBtn">换一批</button>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="favorites" id="favoritesSection" hidden>
+      <div class="results-head">
+        <div>
+          <h2>我的收藏</h2>
+          <p class="results-sub">收藏保存在本机浏览器，换设备不会同步</p>
+        </div>
+        <button type="button" class="ghost-btn" id="clearFav">清空</button>
+      </div>
+      <div class="fav-list" id="favList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>名字由算法或 AI 生成，仅供起名参考；不含生辰八字排盘，请结合家族辈分、方言读音等综合斟酌。</p>
+    <p>AI 起名 · 一个字，一生的期许</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/characters.js"></script>
+  <script src="generator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
