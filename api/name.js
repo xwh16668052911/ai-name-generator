@@ -22,7 +22,7 @@ const SYSTEM_PROMPT = `你是一位精通汉语语言学、古典文学与传统
 
 请严格遵守以下要求：
 1. 名字 = 姓氏 + 名，名的字数必须严格等于用户要求的字数。
-2. 避免生辟难认字、多音字、不雅谐音（包括网络用语与方言谐音）以及拗口组合；声调要有起伏，读起来朗朗上口。
+2. 避免生僻难认字、多音字、不雅谐音（包括网络用语与方言谐音）以及拗口组合；声调要有起伏，读起来朗朗上口。
 3. 每个字给出简洁准确的字典义；整体寓意自然真诚，不堆砌辞藻；不要编造不存在的古诗出处，确无出处时 source 填空字符串。
 4. 给出的名字互不相同，风格贴合用户偏好。
 5. 只输出一个合法的 JSON 对象，不要输出 Markdown 代码块、解释或任何其他文字。
@@ -211,7 +211,7 @@ export default async function handler(req, res) {
   }
 
   const names = parsed.names.map(normalizeName).filter(Boolean).slice(0, count);
-  if (!names.length) return res.status(502).json({ error: 'AI 没有返回可用的名字，请重试' });
+  if (!names.length) return res.status(502).json({ error: 'AI 没有返回可用的名字，请稍后重试' });
 
   return res.status(200).json({ names, engine: 'ai', model });
 }
